@@ -1,96 +1,56 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-/* run this program using the console pauser or add your own getch, system("pause") or input loop */
-
-int main(int argc, char *argv[]) {
-
-	int isSuccess = signIn();
-	int isExit;
-	if (isSuccess) {
-		do{
-			isExit = mainMenu();
-		} while (isExit != 0);
-	}
-	printf("<< Bye Bye >>");
-	return 0;
+int inputNumber(int n) {
+    int num;
+    do {
+        printf("Input Number %d [1-10] ==> ", n);
+        if (scanf("%d", &num) != 1) exit(0);
+    } while (num < 1 || num > 10);
+    return num;
 }
 
-int signIn() {
-	int pwMaster = 12345;
-	int pwInput;
-	int i;
-	for ( i = 1 ; i <= 4 ; i++) {
-		printf("Input Password ==> ");
-		scanf("%d", &pwInput);
-		
-		if(pwInput == pwMaster) {
-		return 1;
-		}
-		if (i != 4)  printf("Input password at %d no correct\n", i); 
-	
-		printf("...............................\n");
-	}
-	return 0;
-}
+int main() {
+    int pw, i, choice, a, b, temp;
 
-int mainMenu() {
-	int choice;
-	
-	printf("...............................\n");
-	printf("           Main Menu\n");
-	printf("...............................\n");
-	printf(" 1. +\n 2. -\n 3. x\n 4. div\n 5. mod\n 6. Exit\n");
-	printf("...............................\n");
-	printf("Select to choice ==> ");
-	scanf("%d", &choice);
-	printf("...............................\n");
-	
-	if (choice < 1 || choice > 6) {
-		printf("<< Incorrect Please Select Menu 1 - 6 >>\n");
-		return 1;
-	}
-	
-	if (choice > 0 && choice != 6) {
-		calculator(choice);
-		return 1;
-	} 
-	
-	return 0;
-}
+    for (i = 1; i <= 4; i++) {
+        printf("Input Password ==> ");
+        if (scanf("%d", &pw) != 1) return 0;
+        if (pw == 12345) break;
+        if (i < 4) printf("Incorrect password at %d\n", i);
+    }
 
-int calculator(int choice) {
-	int inputNumber;
-	int number1;
-	int number2;
-		
-	do {
-	printf("Input Number 1 [1-10] ==> ");
-	scanf("%d/n", &inputNumber);
-	} while (inputNumber < 0 || inputNumber > 10);
-	
-	number1 = inputNumber;
-	
-	do {
-	printf("Input Number 2 [1-10] ==> ");
-	scanf("%d/n", &inputNumber);
-	} while (inputNumber < 0 || inputNumber > 10);
-	
-	if (choice != 1 && choice != 3  && inputNumber > number1)  {
-		number2 = number1;
-		number1 = inputNumber;	
-	} else {
-		number2 = inputNumber; 
-	}
-	printf("...............................\n");
-	
-	switch (choice) {
-		case 1: printf("%d + %d = %d \n", number1,  number2 , number1 + number2); break;
-		case 2: printf("%d - %d = %d \n", number1,  number2 , number1 - number2); break;
-		case 3: printf("%d x %d = %d \n", number1,  number2 , number1 * number2); break;
-		case 4: printf("%d div %d = %d \n", number1,  number2 , number1 / number2); break;
-		case 5: printf("%d mod %d = %d \n", number1,  number2 , number1 % number2); break;
-		default: printf("Not A Menu"); break;
-	}
-	return 1;
+    while (i <= 4) {
+        printf("\n.............. Main Menu ..............\n");
+        printf("1. +\n2. -\n3. x\n4. div\n5. mod\n6. Exit\n");
+        printf("Select to choice ==> ");
+        if (scanf("%d", &choice) != 1) return 0;
+
+        if (choice == 6) break;
+
+        if (choice < 1 || choice > 6) {
+            printf("<< Please Select Menu 1 - 6 >>\n");
+            continue;
+        }
+
+        a = inputNumber(1);
+        b = inputNumber(2);
+
+        if (choice != 1 && choice != 3 && b > a) {
+            temp = a;
+            a = b;
+            b = temp;
+        }
+
+        switch (choice) {
+            case 1: printf("%d + %d = %d\n", a, b, a+b); break;
+            case 2: printf("%d - %d = %d\n", a, b, a-b); break;
+            case 3: printf("%d x %d = %d\n", a, b, a*b); break;
+            case 4: printf("%d div %d = %d\n", a, b, a/b); break;
+            case 5: printf("%d mod %d = %d\n", a, b, a%b); break;
+        }
+    }
+
+    printf("<< Bye Bye >>");
+    return 0;
 }
